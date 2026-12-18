@@ -1146,3 +1146,103 @@
 
   if (document.readyState !== 'loading') init();
 })();
+
+/* ============ THREE.JS HERO SCENE ============ */
+(() => {
+  const initThreeHero = () => {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas || typeof window.THREE === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const THREE = window.THREE;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.z = 5.2;
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // Sculptural wireframe icosahedron
+    const icoGeo = new THREE.IcosahedronGeometry(1.55, 2);
+    const icoMat = new THREE.MeshBasicMaterial({
+      color: 0xff8a3d,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.22
+    });
+    const icosahedron = new THREE.Mesh(icoGeo, icoMat);
+    group.add(icosahedron);
+
+    // Inner glowing core ring
+    const torusGeo = new THREE.TorusGeometry(2.15, 0.012, 16, 100);
+    const torusMat = new THREE.MeshBasicMaterial({
+      color: 0xffb36b,
+      transparent: true,
+      opacity: 0.28
+    });
+    const torus = new THREE.Mesh(torusGeo, torusMat);
+    torus.rotation.x = Math.PI * 0.35;
+    group.add(torus);
+
+    // Subtle floating particle field
+    const particleCount = 160;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 10;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 7;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 6;
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0xff9e57,
+      size: 0.032,
+      transparent: true,
+      opacity: 0.55
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let targetX = 0;
+    let targetY = 0;
+    window.addEventListener('pointermove', (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+    }, { passive: true });
+
+    const clock = new THREE.Clock();
+    const animate = () => {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      icosahedron.rotation.y = t * 0.14 + targetX;
+      icosahedron.rotation.x = t * 0.09 + targetY;
+      torus.rotation.z = -t * 0.12;
+      particles.rotation.y = t * 0.03 + targetX * 0.3;
+      particles.rotation.x = targetY * 0.2;
+      renderer.render(scene, camera);
+    };
+    animate();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThreeHero);
+  } else {
+    initThreeHero();
+  }
+})();

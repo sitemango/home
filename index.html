@@ -3,8 +3,38 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Site Mango — a premium website design and development agency crafting digital experiences that move." />
+<meta name="description" content="Site Mango — a premium website design and development agency crafting digital experiences that move. Strategy, interactive WebGL, and bespoke engineering." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0a0a0c" />
+<link rel="canonical" href="https://sitemango.studio/" />
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SITE MANGO" />
+<meta property="og:title" content="SITE MANGO — Digital Design Studio" />
+<meta property="og:description" content="A premium website design and development agency crafting quiet, precise digital experiences that move." />
+<meta property="og:url" content="https://sitemango.studio/" />
+<meta property="og:locale" content="en_GB" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SITE MANGO — Digital Design Studio" />
+<meta name="twitter:description" content="A premium website design and development agency crafting quiet, precise digital experiences that move." />
+
 <title>SITE MANGO — Digital Design Studio</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "SITE MANGO",
+  "url": "https://sitemango.studio/",
+  "email": "hello@sitemango.studio",
+  "foundingDate": "2019",
+  "description": "Premium digital design and development studio crafting interactive websites, brand systems, and WebGL experiences.",
+  "areaServed": "Worldwide"
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -152,6 +182,7 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-mesh" id="heroMesh" aria-hidden="true">
       <span class="hero-mesh-blob hero-mesh-blob--a"></span>
       <span class="hero-mesh-blob hero-mesh-blob--b"></span>
